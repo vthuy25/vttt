@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Responsive Web Layout</h1>
+        <p>Resize your browser window to see the layout automatically adapt!</p>
+    </header>
+
+    <main class="content-container">
+        <!-- Content Box 1 -->
+        <div class="content-box">
+            <h2>The Mobile View (Base)</h2>
+            <img src="https://placehold.co/400x300/2563eb/ffffff?text=Content+1" alt="Placeholder image for content 1">
+            <p>This is the default layout, designed for small screens (Mobile View). All content boxes stack vertically, taking up the full width for easy scrolling.</p>
+        </div>
+
+        <!-- Content Box 2 -->
+        <div class="content-box">
+            <h2>The Tablet View (772px)</h2>
+            <img src="https://placehold.co/400x300/059669/ffffff?text=Content+2" alt="Placeholder image for content 2">
+            <p>At 772px, the first media query kicks in, changing the container to a flexible layout to fit two boxes side-by-side.</p>
+        </div>
+
+        <!-- Content Box 3 -->
+        <div class="content-box">
+            <h2>The Large Screen View (998px)</h2>
+            <img src="https://placehold.co/400x300/be123c/ffffff?text=Content+3" alt="Placeholder image for content 3">
+            <p>At 998px, the second media query activates, adjusting the width to allow all three content boxes to display horizontally.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Responsive Project</p>
+    </footer>
+</body>
+</html>

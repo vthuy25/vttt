@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex; /* Enable Flexbox on the body */
+    flex-direction: column; /* Stacks header, main, footer vertically */
+    align-items: center;
+}
+
+header, footer {
+    width: 100%;
+    padding: 20px;
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+}
+
+.content-container {
+    display: flex;
+    flex-direction: column; /* Mobile: Stacks boxes vertically */
+    align-items: center;
+    width: 100%;
+    max-width: 1200px; /* Optional: Sets a max width for large screens */
+    padding: 10px;
+}
+
+.content-box {
+    /* Mobile View: Full width, stacks vertically */
+    width: 90%; 
+    margin: 10px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box; /* Includes padding and border in the element's total width and height */
+    text-align: center;
+}
+
+.content-box img {
+    /* Mobile View: Image takes full width of its parent box, constrained height */
+    width: 100%;
+    height: auto;
+    max-height: 250px; 
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+
+/* --- Query #1: TABLET VIEW (Two Horizontal Divs) --- */
+@media (min-width: 772px) {
+    /* * To change from one column to two, we need to:
+     * 1. Change the content-container to allow wrapping (flex-wrap: wrap).
+     * 2. Set the width of the content-box elements to fit two across (e.g., 45%).
+     * 3. Set the max-height for the images (max-height: 30vh).
+     */
+    
+    .content-container {
+        /* 1. Allows content boxes to flow horizontally and wrap */
+        flex-direction: row;
+        flex-wrap: wrap; 
+        justify-content: space-around; /* Adds spacing between the two boxes */
+    }
+
+    .content-box {
+        /* 2. Sets width to 45% to fit two with margin/padding/gap */
+        width: 45%; 
+    }
+
+    .content-box img {
+        /* 3. Sets image max-height relative to the viewport height */
+        max-height: 30vh;
+        width: auto; /* Allow auto-width based on constrained height */
+    }
+}
+
+
+/* --- Query #2: LARGE SCREEN VIEW (Three Horizontal Divs) --- */
+@media (min-width: 998px) {
+    /* * To change from two columns to three, we only need to:
+     * 1. Adjust the width of the content-box elements to fit three across (e.g., 30%).
+     * The flex container properties from the tablet view are still active and working.
+     */
+    
+    .content-box {
+        /* Sets width to 30% to fit three with margin/padding/gap */
+        width: 30%; 
+    }
+    
+    /* Image max-height remains 30vh from the previous query */
+}
